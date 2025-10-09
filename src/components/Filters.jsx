@@ -1,31 +1,52 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from 'react-redux'
 import { selectFilters } from '../features/characters/selectors'
-import { setName, setSpecies, setStatus } from "../features/characters/charactersSlice";
+import {
+  setName,
+  setSpecies,
+  setStatus,
+} from '../features/characters/charactersSlice'
+import style from './Filters.module.css'
+import { useEffect, useState } from 'react'
 
 export default function Filters() {
-    const dispatch = useDispatch()
-    const { name, status, species } = useSelector(selectFilters)
+  const dispatch = useDispatch()
+  const { name, status, species } = useSelector(selectFilters)
 
-    return (
-        <section className="filters">
-            <input 
-                className="input"
-                placeholder="Поиск по имени..."
-                value={name}
-                onChange={(e) => dispatch(setName(e.target.value))}
-            />
-            <select className="select" value={status} onChange={(e) => dispatch(setStatus(e.target.value))}>
-                <option value="all">Статус: любой</option>
-                <option value="alive">Живые</option>
-                <option value="dead">Мертвые</option>
-                <option value="unknown">Неизвестные</option>
-            </select>
-            <input
-                className="input"
-                placeholder="Species (человек, инопланетянин...)"
-                value={species}
-                onChange={(e) => dispatch(setSpecies(e.target.value))}
-            />
-        </section>
-    )
+  const [localName, setLocalName] = useState(name)
+  const [localSpecies, setLocalSpecies] = useState(species)
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      dispatch(setName(localName))
+      dispatch(setSpecies(localSpecies))
+    }, 500)
+    return () => clearTimeout(handler)
+  }, [localName, localSpecies, dispatch])
+
+  return (
+    <section className={style.filters}>
+      <input
+        className={style.input}
+        placeholder="Поиск по имени..."
+        value={localName}
+        onChange={(e) => setLocalName(e.target.value)}
+      />
+      <select
+        className={style.select}
+        value={status}
+        onChange={(e) => dispatch(setStatus(e.target.value))}
+      >
+        <option value="all">Статус: любой</option>
+        <option value="alive">Живые</option>
+        <option value="dead">Мертвые</option>
+        <option value="unknown">Неизвестные</option>
+      </select>
+      <input
+        className={style.input}
+        placeholder="Species (человек, инопланетянин...)"
+        value={localSpecies}
+        onChange={(e) => setLocalSpecies(e.target.value)}
+      />
+    </section>
+  )
 }

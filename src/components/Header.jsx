@@ -1,15 +1,24 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from 'react-router-dom'
+import styles from './header.module.css'
 
 export default function Header() {
-    return (
-        <header className="header">
-            <Link to={'/'} className="brand">
-                <span className="brand-mark" />
-                <span>Rick & Morty Explorer</span>
-            </Link>
-            <nav className="nav">
-                <NavLink to='/' end className={({isActive}) => isActive ? 'link active' : 'link'}>Персонажи</NavLink>
-            </nav>
-        </header>
-    )
+  return (
+    <header className={styles.header}>
+      <Link to={'/'} className={styles.brand}>
+        <span className={styles.brandMark} />
+        <span>Rick & Morty Explorer</span>
+      </Link>
+      <nav className={styles.nav}>
+        <NavLink
+          to="/characters"
+          end
+          className={({ isActive }) =>
+            isActive ? `${styles.link} ${styles.active}` : styles.link
+          }
+        >
+          Персонажи
+        </NavLink>
+      </nav>
+    </header>
+  )
 }

@@ -1,0 +1,27 @@
+.charactersGrid {
+  display: grid; /* Используем CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem; /* Расстояние между карточками */
+  padding: 1rem 0;
+}
+
+/* Ограничиваем максимум 3 колонки */
+@media (min-width: 900px) {
+  .charactersGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* На средних экранах — максимум 2 колонки */
+@media (max-width: 899px) and (min-width: 600px) {
+  .charactersG + rid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* На маленьких экранах — 1 колонка */
+@media (max-width: 599px) {
+  .charactersGrid {
+    grid-template-columns: 1fr;
+  }
+}

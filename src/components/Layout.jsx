@@ -1,15 +1,15 @@
-import { Outlet } from "react-router-dom";
+import { Outlet } from 'react-router-dom'
 import Header from './Header'
+import styles from './layout.module.css'
 
 export default function Layout() {
-
-    return (
-        <div className="layout">
-            <Header />
-            <main className="content">
-                <Outlet />
-            </main>
-            <footer className="footer">Rick & Morty Explorer</footer>
-        </div>
-    )
+  return (
+    <div className={styles.layout}>
+      <Header />
+      <main className={styles.content}>
+        <Outlet />
+      </main>
+      <footer className={styles.footer}>Rick & Morty Explorer</footer>
+    </div>
+  )
 }

@@ -1,0 +1,109 @@
+.character-detail {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(145deg, #2a2a3e 0%, #1f1f2e 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-detail:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 181, 204, 0.4);
+}
+
+.character-detail img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+  align-self: center;
+  transition: transform 0.3s ease;
+}
+
+.character-detail:hover img {
+  transform: scale(1.05);
+}
+
+.character-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 1rem;
+  border-left: 4px solid #97ce4c;
+}
+
+.character-meta > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.character-meta dt {
+  font-weight: 600;
+  color: #97ce4c;
+  font-size: 0.9rem;
+}
+
+.character-meta dd {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.btn-back {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #00b5cc 0%, #0097b2 100%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid #00b5cc;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  width: fit-content;
+}
+
+.btn-back:hover {
+  background: linear-gradient(135deg, #97ce4c 0%, #7fb83d 100%);
+  border-color: #97ce4c;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(151, 206, 76, 0.4);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .character-detail {
+    padding: 1.5rem;
+  }
+
+  .character-meta > div {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .character-meta dt,
+  .character-meta dd {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .character-detail {
+    padding: 1rem;
+  }
+
+  .character-meta > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
