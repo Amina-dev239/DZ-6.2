@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux'
 import { useParams, Link } from 'react-router-dom'
-import style from './CharacterDetail.module.css'
+import style from './characterDetail.module.css'
 import { NotFound } from './NotFound'
 
 export const CharacterDetail = () => {

@@ -35,7 +35,7 @@ export const CharactersPage = () => {
         </div>
       ) : (
         <h1 style={{ margin: '0 auto', textAlign: 'center' }}>
-          Такого персонажа не существует
+          Таких персонажей не существует
         </h1>
       )}
 

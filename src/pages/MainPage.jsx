@@ -1,4 +1,4 @@
-import style from './MainPage.module.css'
+import style from './mainPage.module.css'
 
 export const MainPage = () => {
   return (

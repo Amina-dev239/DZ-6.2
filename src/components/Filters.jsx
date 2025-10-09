@@ -5,7 +5,7 @@ import {
   setSpecies,
   setStatus,
 } from '../features/characters/charactersSlice'
-import style from './Filters.module.css'
+import style from './filters.module.css'
 import { useEffect, useState } from 'react'
 
 export default function Filters() {

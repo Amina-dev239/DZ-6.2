@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux'
 import { setPage } from '../features/characters/charactersSlice'
 import { selectFilters, selectInfo } from '../features/characters/selectors'
-import style from './Pagination.module.css'
+import style from './pagination.module.css'
 
 export const Pagination = () => {
   const dispatch = useDispatch()
