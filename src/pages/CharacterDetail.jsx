@@ -1,22 +1,22 @@
-import { useSelector } from 'react-redux'
-import { useParams, Link } from 'react-router-dom'
-import style from './characterDetail.module.css'
-import { NotFound } from './NotFound'
+import { useSelector } from "react-redux";
+import { useParams, Link } from "react-router-dom";
+import style from "./characterDetail.module.css";
+import { NotFound } from "./NotFound";
 
 export const CharacterDetail = () => {
-  const { characters } = useSelector((state) => state.charactersReducer)
-  const { id } = useParams()
+  const { characters } = useSelector((state) => state.charactersReducer);
+  const { id } = useParams();
 
-  const character = characters.find((c) => c.id === +id)
+  const character = characters.find((c) => c.id === +id);
   if (!character) {
-    return <NotFound />
+    return <NotFound />;
   }
   return (
-    <div className={style['character-detail']}>
+    <div className={style["character-detail"]}>
       <h1>{character.name}</h1>
       <img src={character.image} alt={character.name} />
 
-      <dl className={style['character-meta']}>
+      <dl className={style["character-meta"]}>
         <div>
           <dt>Status:</dt>
           <dd>{character.status}</dd>
@@ -35,9 +35,9 @@ export const CharacterDetail = () => {
         </div>
       </dl>
 
-      <Link to="/characters" className={style['btn-back']}>
-        ← Назад к списку
+      <Link to="/characters" className={style["btn-back"]}>
+        Назад к списку
       </Link>
     </div>
-  )
-}
+  );
+};

@@ -1,36 +1,31 @@
-import { useDispatch, useSelector } from 'react-redux'
-import { selectFilters } from '../features/characters/selectors'
+import { useDispatch, useSelector } from "react-redux";
+import { selectFilters } from "../features/characters/selectors";
 import {
   setName,
   setSpecies,
   setStatus,
-} from '../features/characters/charactersSlice'
-import style from './filters.module.css'
-import { useEffect, useState } from 'react'
+} from "../features/characters/charactersSlice";
+import style from "./filters.module.css";
+import { useEffect, useState } from "react";
 
 export default function Filters() {
-  const dispatch = useDispatch()
-  const { name, status, species } = useSelector(selectFilters)
-
-  const [localName, setLocalName] = useState(name)
-  const [localSpecies, setLocalSpecies] = useState(species)
+  const dispatch = useDispatch();
+  const { name, status, species } = useSelector(selectFilters);
 
   useEffect(() => {
-    const handler = setTimeout(() => {
-      dispatch(setName(localName))
-      dispatch(setSpecies(localSpecies))
-    }, 500)
-    return () => clearTimeout(handler)
-  }, [localName, localSpecies, dispatch])
+    dispatch(setName(name));
+    dispatch(setSpecies(species));
+  }, [name, species]);
 
   return (
     <section className={style.filters}>
       <input
         className={style.input}
         placeholder="Поиск по имени..."
-        value={localName}
-        onChange={(e) => setLocalName(e.target.value)}
+        value={name}
+        onChange={(e) => dispatch(setName(e.target.value))}
       />
+
       <select
         className={style.select}
         value={status}
@@ -44,9 +39,9 @@ export default function Filters() {
       <input
         className={style.input}
         placeholder="Species (человек, инопланетянин...)"
-        value={localSpecies}
-        onChange={(e) => setLocalSpecies(e.target.value)}
+        value={species}
+        onChange={(e) => dispatch(setSpecies(e.target.value))}
       />
     </section>
-  )
+  );
 }
