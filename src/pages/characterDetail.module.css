@@ -37,7 +37,7 @@
   background: rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   padding: 1rem;
-  border-left: 4px solid #97ce4c;
+  border-left: 4px solid #9b112a;
 }
 
 .character-meta > div {
@@ -49,7 +49,7 @@
 
 .character-meta dt {
   font-weight: 600;
-  color: #97ce4c;
+  color: #940e79;
   font-size: 0.9rem;
 }
 
@@ -62,26 +62,26 @@
 .btn-back {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #00b5cc 0%, #0097b2 100%);
+  background: linear-gradient(135deg, #2d2356 0%, #984a0e 100%);
   color: #fff;
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
   text-align: center;
-  border: 2px solid #00b5cc;
+  border: 2px solid #5a7578;
   transition: all 0.3s ease;
   margin-top: 1rem;
   width: fit-content;
 }
 
 .btn-back:hover {
-  background: linear-gradient(135deg, #97ce4c 0%, #7fb83d 100%);
+  background: linear-gradient(135deg, #180390 0%, #1a0d91 100%);
   border-color: #97ce4c;
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(151, 206, 76, 0.4);
+  box-shadow: 0 4px 12px rgba(52, 15, 116, 0.4);
 }
 
-/* Адаптивность */
+
 @media (max-width: 768px) {
   .character-detail {
     padding: 1.5rem;

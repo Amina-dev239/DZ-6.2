@@ -17,7 +17,7 @@
 }
 
 .footer {
-  background: linear-gradient(135deg, #00b5cc 0%, #97ce4c 100%);
+  background: linear-gradient(135deg, #370495 0%, #8b5402 100%);
   padding: 2rem;
   text-align: center;
   color: #fff;
@@ -53,7 +53,7 @@
   }
 }
 
-/* Адаптивность */
+
 @media (max-width: 768px) {
   .content {
     padding: 1rem;

@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(180deg, #202096 0%, #16213e 100%);
   padding: 2rem;
   color: #fff;
   text-align: center;
@@ -20,14 +20,14 @@
 
 .content:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(0, 181, 204, 0.4);
+  box-shadow: 0 12px 24px rgba(75, 29, 61, 0.4);
 }
 
 .title {
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 1rem;
-  color: #00b5cc;
+  color: #d71680;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
@@ -39,10 +39,10 @@
 }
 
 .description strong {
-  color: #97ce4c;
+  color: #75174e;
 }
 
-/* Адаптивность */
+
 @media (max-width: 768px) {
   .content {
     padding: 1.5rem;

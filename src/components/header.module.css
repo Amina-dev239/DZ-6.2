@@ -1,7 +1,7 @@
 /* Rick and Morty Header Styles */
 
 .header {
-  background: linear-gradient(135deg, #00b5cc 0%, #97ce4c 100%);
+  background: linear-gradient(135deg, #740909 0%, #0c1203 100%);
   padding: 1.5rem 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
   display: flex;
